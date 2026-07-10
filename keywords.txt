@@ -1,0 +1,39 @@
+# ============================================================================
+#  TES MOTS-CLÉS À RECHERCHER  —  UN PAR LIGNE
+# ============================================================================
+#  Colle ici TOUS les mots ou expressions à écouter, un par ligne.
+#  - Les lignes vides et celles commençant par « # » sont ignorées.
+#  - La recherche ignore la casse ET les accents (« Conjoint » == « conjoint »).
+#  - Une expression de plusieurs mots (« mon chum ») est cherchée telle quelle.
+#  - Ces mots-clés s'AJOUTENT à ceux de config.yaml (les doublons sont fusionnés).
+#
+#  Adapté au QUÉBÉCOIS : « chum » = conjoint/copain, « mon chum de gars », etc.
+# ============================================================================
+
+# --- Termes québécois pour le conjoint / partenaire ---
+chum
+mon chum
+mon chum de gars
+mon nouveau chum
+mon ex
+mon ancien chum
+mon vieux
+mon homme
+mon gars
+
+# --- Termes standards ---
+conjoint
+mon conjoint
+copain
+mon copain
+amoureux
+mon amoureux
+mari
+mon mari
+époux
+mon époux
+partenaire
+mon partenaire
+le père de mes enfants
+
+# --- Ajoute tes propres mots-clés ci-dessous ---

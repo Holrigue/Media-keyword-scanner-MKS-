@@ -1,0 +1,18 @@
+# Données de travail (audio, transcriptions, état, Excel généré)
+data/
+audios/          # tes fichiers audio locaux (mode source local)
+*.xlsx
+*.mp3
+*.m4a
+*.wav
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Modèles Whisper téléchargés
+*.bin
+models/

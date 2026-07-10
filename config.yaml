@@ -1,0 +1,83 @@
+# ============================================================================
+#  CONFIGURATION — Scanner de mots-clés dans des fichiers audio
+# ============================================================================
+#  100 % LOCAL : la transcription tourne sur TA carte graphique via Whisper.
+#  Aucun appel API, aucun token consommé.
+#
+#  Deux endroits importants :
+#    1. keywords.txt   → ta liste de mots à rechercher (un par ligne)
+#    2. ce fichier     → la source audio, la fenêtre d'extraction, le GPU
+# ============================================================================
+
+# ---------------------------------------------------------------------------
+#  SOURCE AUDIO
+# ---------------------------------------------------------------------------
+# type: "local" → scanne un dossier de fichiers audio déjà présents (tes MP3)
+#       "rss"   → télécharge les épisodes depuis un flux RSS
+source:
+  type: "local"
+  # Dossier de tes MP3 (parcouru récursivement). Chaque fichier = une « task ».
+  # Le nom du fichier devient le nom de l'épisode dans l'Excel.
+  # ⚠️ Les fichiers d'origine ne sont NI copiés NI modifiés (usage légal).
+  audio_dir: "audios"
+
+# Utilisé seulement si source.type == "rss" (sinon ignoré) :
+feed:
+  name: ""
+  rss_url: ""       # colle ici l'URL d'un flux RSS audio
+  apple_id: ""      # ou un identifiant de l'annuaire iTunes
+
+# ---------------------------------------------------------------------------
+#  MOTS-CLÉS À ÉCOUTER
+# ---------------------------------------------------------------------------
+# ➜ Ta liste principale va dans le fichier  keywords.txt  (un mot par ligne).
+# Les mots ci-dessous s'AJOUTENT à ceux de keywords.txt (doublons fusionnés).
+# La recherche ignore la casse ET les accents ; les expressions de plusieurs
+# mots (« mon chum ») sont détectées telles quelles.
+keywords_file: "keywords.txt"
+keywords:
+  - "mon chum"
+  - "chum"
+  - "mon conjoint"
+  - "conjoint"
+
+# ---------------------------------------------------------------------------
+#  FENÊTRE D'EXTRACTION (en secondes)
+# ---------------------------------------------------------------------------
+window:
+  seconds_before: 10   # 10 secondes AVANT la mention
+  seconds_after: 45    # 45 secondes APRÈS la mention
+  merge_gap_seconds: 20  # fusionne deux mentions rapprochées en un seul extrait
+
+# ---------------------------------------------------------------------------
+#  TRANSCRIPTION (Whisper)  —  LOCAL, SUR TA CARTE GRAPHIQUE
+# ---------------------------------------------------------------------------
+transcription:
+  # Modèle : tiny / base / small / medium / large-v3
+  # ⚠️ Accent québécois : utilise « large-v3 » si ton GPU a assez de VRAM
+  #    (~10 Go). Sinon « medium » (~5 Go) ou « small ».
+  model: "large-v3"
+  language: "fr"
+
+  # ── GPU ──────────────────────────────────────────────────────────────
+  # device: "cuda" force la carte graphique NVIDIA (recommandé, très rapide).
+  #         "auto" détecte le GPU s'il est dispo, sinon bascule sur le CPU.
+  #         "cpu"  force le processeur (lent).
+  device: "cuda"
+  # Sur GPU : "float16" (rapide) ou "int8_float16". Sur CPU : "int8".
+  compute_type: "float16"
+
+  # Amorce vocabulaire québécois (réduit les erreurs sur « chum », « blonde »…).
+  initial_prompt: >-
+    Enregistrement en français québécois où une personne parle de sa vie
+    personnelle, de son chum, de son conjoint, de sa blonde et de sa famille.
+    Expressions québécoises fréquentes : « mon chum », « ma blonde »,
+    « tanné », « pantoute », « c'est plate », « une joke », « pogné »,
+    « chialer ».
+
+# ---------------------------------------------------------------------------
+#  SORTIE
+# ---------------------------------------------------------------------------
+output:
+  work_dir: "data"                       # transcriptions en cache, état
+  excel_path: "extraits.xlsx"            # fichier Excel final

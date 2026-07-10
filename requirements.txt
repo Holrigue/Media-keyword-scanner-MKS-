@@ -1,0 +1,9 @@
+# Scanner de mots-clés dans des fichiers audio — dépendances Python
+#
+# Installer avec :  pip install -r requirements.txt
+# Nécessite aussi ffmpeg installé sur le système (voir README).
+
+faster-whisper>=1.0.0   # transcription avec horodatage au mot
+requests>=2.28          # téléchargement des épisodes audio
+openpyxl>=3.1           # génération du fichier Excel
+PyYAML>=6.0             # lecture de config.yaml
